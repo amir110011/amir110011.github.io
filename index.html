@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amir (@amir110011) — AI &amp; Data Science</title>
+  <meta name="description" content="Digital business card of Amir (@amir110011) — AI & Data Science specialist focused on n8n workflow automation, Ollama, and offline/self-hosted AI models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-elevated: rgba(17, 21, 30, 0.72);
+      --bg-card-hover: rgba(24, 30, 44, 0.82);
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-strong: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(99, 102, 241, 0.45);
+      --text: #f3f5f8;
+      --text-muted: #a1aab8;
+      --text-subtle: #6f798a;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --accent-3: #34d399;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      --grid-color: rgba(255, 255, 255, 0.035);
+      --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-fa: 'Vazirmatn', 'Inter', Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-elevated: rgba(255, 255, 255, 0.78);
+      --bg-card-hover: rgba(255, 255, 255, 0.94);
+      --surface: rgba(15, 23, 42, 0.035);
+      --surface-strong: rgba(15, 23, 42, 0.07);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(79, 70, 229, 0.42);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #4f46e5;
+      --accent-2: #0891b2;
+      --accent-3: #059669;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+      --grid-color: rgba(15, 23, 42, 0.045);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-en);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="fa"] body {
+      font-family: var(--font-fa);
+      line-height: 1.85;
+    }
+
+    /* Ambient background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 35%, black 25%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, black 25%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.36;
+      pointer-events: none;
+      z-index: 0;
+      animation: float 16s ease-in-out infinite alternate;
+    }
+
+    html[data-theme="light"] .orb {
+      opacity: 0.22;
+    }
+
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      top: -100px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, var(--accent-2), transparent 70%);
+      bottom: -90px;
+      right: -70px;
+      animation-delay: -6s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 22px) scale(1.06); }
+    }
+
+    /* Main container */
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+      animation: pulse 2.4s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+
+    .lang-btn[data-lang="fa"] {
+      font-family: var(--font-fa);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Business Card */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      transition: opacity 180ms ease, transform 220ms ease, background-color var(--transition), border-color var(--transition);
+      animation: cardEnter 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .card.switching {
+      opacity: 0.25;
+      transform: translateY(4px);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Hero section */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      box-shadow: 0 12px 32px rgba(99, 102, 241, 0.28);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 23px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #161b26, #0f131c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    html[data-theme="light"] .avatar-inner {
+      background: linear-gradient(145deg, #eef2ff, #e0f2fe);
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+    }
+
+    .avatar-inner.fallback .avatar-fallback {
+      display: flex;
+    }
+
+    .avatar-inner.fallback img {
+      display: none;
+    }
+
+    .identity {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    html[lang="fa"] h1 {
+      letter-spacing: 0;
+    }
+
+    .handle-btn {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      direction: ltr;
+      transition: all var(--transition);
+    }
+
+    .handle-btn:hover {
+      border-color: var(--accent-2);
+      background: var(--surface-strong);
+    }
+
+    .role {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.44);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-strong);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Bio */
+    .section {
+      padding-top: 24px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+    }
+
+    html[lang="fa"] .section-label {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.82rem;
+    }
+
+    .bio {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+    }
+
+    .bio strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Focus areas grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .focus-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all var(--transition);
+    }
+
+    .focus-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .focus-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .focus-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .focus-card[data-accent="cyan"] .focus-icon {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--accent-2);
+    }
+
+    .focus-card[data-accent="emerald"] .focus-icon {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-3);
+    }
+
+    .focus-card[data-accent="violet"] .focus-icon {
+      background: rgba(167, 139, 250, 0.15);
+      color: #a78bfa;
+    }
+
+    .focus-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .focus-desc {
+      font-size: 0.855rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    html[lang="fa"] .focus-desc {
+      line-height: 1.75;
+    }
+
+    /* Stack tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      direction: ltr;
+      transition: all var(--transition);
+    }
+
+    .tag:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    /* Connect row */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .link-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    .link-tile:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .link-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .link-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .link-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      direction: ltr;
+      text-align: start;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .link-copy {
+      border: none;
+      background: transparent;
+      color: var(--text-subtle);
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .link-copy:hover {
+      color: var(--text);
+      background: var(--surface-strong);
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 6px;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: var(--accent-2);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    html[data-theme="light"] .toast {
+      background: #0f172a;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .card {
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding-bottom: 22px;
+      }
+
+      .avatar-wrap {
+        width: 78px;
+        height: 78px;
+        border-radius: 22px;
+      }
+
+      .avatar-inner {
+        border-radius: 19px;
+      }
+
+      .grid,
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <main class="shell">
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="status">AI Systems &amp; Automation</span>
+      </div>
+
+      <div class="controls">
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" data-lang="en" id="btn-en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fa" id="btn-fa">فارسی</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Digital Business Card -->
+    <article class="card" id="business-card">
+      <header class="hero">
+        <div class="avatar-wrap">
+          <div class="avatar-inner" id="avatar-box">
+            <img
+              id="github-avatar"
+              src="https://github.com/amir110011.png"
+              alt="Amir (@amir110011)"
+              loading="eager"
+            />
+            <div class="avatar-fallback" aria-hidden="true">AN</div>
+          </div>
+        </div>
+
+        <div class="identity">
+          <div class="name-row">
+            <h1 data-i18n="name">Amir</h1>
+            <button type="button" class="handle-btn" id="copy-handle" title="Copy GitHub handle">@amir110011</button>
+          </div>
+          <p class="role" data-i18n="role">AI &amp; Data Science Specialist</p>
+          <div class="quick-actions">
+            <a class="btn btn-primary" href="https://github.com/amir110011" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span data-i18n="ctaGithub">View GitHub</span>
+            </a>
+            <a class="btn btn-secondary" href="mailto:amirn110011@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span data-i18n="ctaEmail">Send Email</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- About / Bio -->
+      <section class="section">
+        <h2 class="section-label" data-i18n="aboutLabel">About</h2>
+        <p class="bio" data-i18n="bio">
+          I build practical AI pipelines and data-driven systems with a focus on privacy, reliability, and full operational control. From automating complex multi-step workflows with <strong>n8n</strong> to orchestrating local language models through <strong>Ollama</strong> and deploying <strong>offline, self-hosted AI models</strong>, I turn modern AI capabilities into tools you can run anywhere.
+        </p>
+      </section>
+
+      <!-- Focus Areas -->
+      <section class="section">
+        <h2 class="section-label" data-i18n="focusLabel">Focus Areas</h2>
+        <div class="grid">
+          <div class="focus-card" data-accent="indigo">
+            <div class="focus-head">
+              <span class="focus-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
+              </span>
+              <h3 class="focus-title" data-i18n="f1Title">AI &amp; Data Science</h3>
+            </div>
+            <p class="focus-desc" data-i18n="f1Desc">
+              Designing applied machine learning workflows, data pipelines, and intelligent systems tailored to real-world problems.
+            </p>
+          </div>
+
+          <div class="focus-card" data-accent="cyan">
+            <div class="focus-head">
+              <span class="focus-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="6" height="6" rx="1"></rect>
+                  <rect x="15" y="3" width="6" height="6" rx="1"></rect>
+                  <rect x="9" y="15" width="6" height="6" rx="1"></rect>
+                  <path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"></path>
+                  <path d="M12 13v2"></path>
+                </svg>
+              </span>
+              <h3 class="focus-title" data-i18n="f2Title">n8n Workflow Automation</h3>
+            </div>
+            <p class="focus-desc" data-i18n="f2Desc">
+              Building resilient, event-driven AI automations and API integrations using self-hosted and cloud n8n pipelines.
+            </p>
+          </div>
+
+          <div class="focus-card" data-accent="emerald">
+            <div class="focus-head">
+              <span class="focus-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" x2="20" y1="19" y2="19"></line>
+                </svg>
+              </span>
+              <h3 class="focus-title" data-i18n="f3Title">Local LLM Tooling (Ollama)</h3>
+            </div>
+            <p class="focus-desc" data-i18n="f3Desc">
+              Running, customizing, and integrating open-weight LLMs locally via Ollama for fast, private developer workflows.
+            </p>
+          </div>
+
+          <div class="focus-card" data-accent="violet">
+            <div class="focus-head">
+              <span class="focus-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                  <line x1="6" x2="6.01" y1="6" y2="6"></line>
+                  <line x1="6" x2="6.01" y1="18" y2="18"></line>
+                </svg>
+              </span>
+              <h3 class="focus-title" data-i18n="f4Title">Offline &amp; Self-Hosted AI</h3>
+            </div>
+            <p class="focus-desc" data-i18n="f4Desc">
+              Deploying air-gapped and self-hosted AI stacks with full data ownership, low latency, and zero external API lock-in.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stack / Keywords -->
+      <section class="section">
+        <h2 class="section-label" data-i18n="stackLabel">Core Stack</h2>
+        <div class="tags">
+          <span class="tag">n8n</span>
+          <span class="tag">Ollama</span>
+          <span class="tag">Local LLMs</span>
+          <span class="tag">Self-Hosted AI</span>
+          <span class="tag">Data Science</span>
+          <span class="tag">Python</span>
+          <span class="tag">Workflow Automation</span>
+        </div>
+      </section>
+
+      <!-- Connect -->
+      <section class="section">
+        <h2 class="section-label" data-i18n="connectLabel">Connect</h2>
+        <div class="links-grid">
+          <a class="link-tile" href="https://github.com/amir110011" target="_blank" rel="noopener noreferrer">
+            <div class="link-main">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <div class="link-meta">
+                <span class="link-title">GitHub</span>
+                <span class="link-sub">github.com/amir110011</span>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--text-subtle);flex-shrink:0;">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+
+          <div class="link-tile">
+            <a class="link-main" href="mailto:amirn110011@gmail.com" style="text-decoration:none;color:inherit;flex:1;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <div class="link-meta">
+                <span class="link-title" data-i18n="emailLabel">Email</span>
+                <span class="link-sub">amirn110011@gmail.com</span>
+              </div>
+            </a>
+            <button type="button" class="link-copy" id="copy-email" aria-label="Copy email" title="Copy email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <footer class="footer">
+      <span data-i18n="footerNote">© 2026 Amir · Self-hosted &amp; open AI enthusiast</span>
+      <a href="https://github.com/amir110011" target="_blank" rel="noopener noreferrer" style="direction:ltr;">amir110011.github.io</a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const translations = {
+        en: {
+          title: 'Amir (@amir110011) — AI & Data Science',
+          status: 'AI Systems & Automation',
+          name: 'Amir',
+          role: 'AI & Data Science Specialist',
+          ctaGithub: 'View GitHub',
+          ctaEmail: 'Send Email',
+          aboutLabel: 'About',
+          bio: 'I build practical AI pipelines and data-driven systems with a focus on privacy, reliability, and full operational control. From automating complex multi-step workflows with <strong>n8n</strong> to orchestrating local language models through <strong>Ollama</strong> and deploying <strong>offline, self-hosted AI models</strong>, I turn modern AI capabilities into tools you can run anywhere.',
+          focusLabel: 'Focus Areas',
+          f1Title: 'AI & Data Science',
+          f1Desc: 'Designing applied machine learning workflows, data pipelines, and intelligent systems tailored to real-world problems.',
+          f2Title: 'n8n Workflow Automation',
+          f2Desc: 'Building resilient, event-driven AI automations and API integrations using self-hosted and cloud n8n pipelines.',
+          f3Title: 'Local LLM Tooling (Ollama)',
+          f3Desc: 'Running, customizing, and integrating open-weight LLMs locally via Ollama for fast, private developer workflows.',
+          f4Title: 'Offline & Self-Hosted AI',
+          f4Desc: 'Deploying air-gapped and self-hosted AI stacks with full data ownership, low latency, and zero external API lock-in.',
+          stackLabel: 'Core Stack',
+          connectLabel: 'Connect',
+          emailLabel: 'Email',
+          footerNote: '© 2026 Amir · Self-hosted & open AI enthusiast',
+          copiedHandle: 'Copied @amir110011',
+          copiedEmail: 'Copied amirn110011@gmail.com'
+        },
+        fa: {
+          title: 'امیر (@amir110011) — هوش مصنوعی و علم داده',
+          status: 'سیستم‌های هوش مصنوعی و اتوماسیون',
+          name: 'امیر',
+          role: 'متخصص هوش مصنوعی و علم داده',
+          ctaGithub: 'مشاهده گیت‌هاب',
+          ctaEmail: 'ارسال ایمیل',
+          aboutLabel: 'درباره من',
+          bio: 'من روی ساخت پایپ‌لاین‌های کاربردی هوش مصنوعی و سیستم‌های داده‌محور با تمرکز بر حریم خصوصی، پایداری و کنترل کامل زیرساخت کار می‌کنم. از خودکارسازی جریان‌های کاری پیچیده با <strong>n8n</strong> گرفته تا اجرای مدل‌های زبانی محلی با <strong>Ollama</strong> و استقرار <strong>مدل‌های هوش مصنوعی آفلاین و سلف‌هاستد</strong>، قابلیت‌های هوش مصنوعی را به ابزارهایی قابل اجرا در هر محیطی تبدیل می‌کنم.',
+          focusLabel: 'حوزه‌های تمرکز',
+          f1Title: 'هوش مصنوعی و علم داده',
+          f1Desc: 'طراحی جریان‌های یادگیری ماشین کاربردی، پایپ‌لاین‌های داده و سیستم‌های هوشمند متناسب با مسائل واقعی.',
+          f2Title: 'اتوماسیون با n8n',
+          f2Desc: 'ساخت اتوماسیون‌های هوش مصنوعی و یکپارچه‌سازی سرویس‌ها با پایپ‌لاین‌های رویدادمحور n8n (سلف‌هاستد و ابری).',
+          f3Title: 'مدل‌های زبانی محلی (Ollama)',
+          f3Desc: 'اجرا، سفارشی‌سازی و اتصال مدل‌های متن‌باز روی سیستم محلی با Ollama برای تجربه‌ای سریع و خصوصی.',
+          f4Title: 'هوش مصنوعی آفلاین و سلف‌هاستد',
+          f4Desc: 'استقرار سرویس‌های هوش مصنوعی آفلاین و مستقل با مالکیت کامل داده، تأخیر پایین و بدون وابستگی به API خارجی.',
+          stackLabel: 'ابزارهای اصلی',
+          connectLabel: 'راه‌های ارتباطی',
+          emailLabel: 'ایمیل',
+          footerNote: '© ۲۰۲۶ امیر · علاقه‌مند به هوش مصنوعی آزاد و سلف‌هاستد',
+          copiedHandle: 'آیدی @amir110011 کپی شد',
+          copiedEmail: 'ایمیل amirn110011@gmail.com کپی شد'
+        }
+      };
+
+      let currentLang = 'en';
+      let currentTheme = 'dark';
+      let toastTimer = null;
+
+      const card = document.getElementById('business-card');
+      const btnEn = document.getElementById('btn-en');
+      const btnFa = document.getElementById('btn-fa');
+      const themeToggle = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const avatarBox = document.getElementById('avatar-box');
+      const avatarImg = document.getElementById('github-avatar');
+      const toastEl = document.getElementById('toast');
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, successMsg) {
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function applyLang(lang, animate) {
+        const dict = translations[lang] || translations.en;
+        currentLang = lang;
+        safeSet('card-lang', lang);
+
+        const commit = () => {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+          document.title = dict.title;
+
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key] !== undefined) {
+              el.innerHTML = dict[key];
+            }
+          });
+
+          btnEn.classList.toggle('active', lang === 'en');
+          btnFa.classList.toggle('active', lang === 'fa');
+        };
+
+        if (animate && card) {
+          card.classList.add('switching');
+          setTimeout(() => {
+            commit();
+            card.classList.remove('switching');
+          }, 120);
+        } else {
+          commit();
+        }
+      }
+
+      function applyTheme(theme) {
+        currentTheme = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        safeSet('card-theme', currentTheme);
+        if (currentTheme === 'light') {
+          iconMoon.style.display = 'none';
+          iconSun.style.display = 'block';
+        } else {
+          iconSun.style.display = 'none';
+          iconMoon.style.display = 'block';
+        }
+      }
+
+      // Avatar fallback if offline / unreachable
+      avatarImg.addEventListener('error', () => {
+        avatarBox.classList.add('fallback');
+      });
+
+      // Events
+      btnEn.addEventListener('click', () => {
+        if (currentLang !== 'en') applyLang('en', true);
+      });
+
+      btnFa.addEventListener('click', () => {
+        if (currentLang !== 'fa') applyLang('fa', true);
+      });
+
+      themeToggle.addEventListener('click', () => {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('copy-handle').addEventListener('click', () => {
+        copyText('@amir110011', translations[currentLang].copiedHandle);
+      });
+
+      document.getElementById('copy-email').addEventListener('click', () => {
+        copyText('amirn110011@gmail.com', translations[currentLang].copiedEmail);
+      });
+
+      // Init saved preferences
+      const savedTheme = safeGet('card-theme');
+      applyTheme(savedTheme || 'dark');
+
+      const savedLang = safeGet('card-lang');
+      applyLang(savedLang === 'fa' ? 'fa' : 'en', false);
+    })();
+  </script>
+</body>
+</html>
